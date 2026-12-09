@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pradipta Biswas — CS Undergrad &amp; Builder</title>
+  <meta
+    name="description"
+    content="Pradipta Biswas — Computer Science &amp; Engineering undergrad at Pimpri Chinchwad University, Pune. A lazy-but-trying builder figuring out code, systems, and life."
+  />
+  <meta name="theme-color" content="#07080C" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pradipta Biswas" />
+  <meta
+    property="og:description"
+    content="B.Tech CSE undergrad at Pimpri Chinchwad University, Pune. Personal corner on the web."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pradipta27b.github.io" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="intro-locked">
+  <!-- =========================================================
+       PHASE 1: PRADIPTA STUDIOS INTRO OVERLAY
+       ========================================================= -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Pradipta Studios Intro">
+    <video
+      id="intro-video"
+      src="assets/video/intro.mp4"
+      playsinline
+      preload="auto"
+    ></video>
+
+    <!-- Pitch-black Entry Gate (unlocks unmuted audio on click) -->
+    <div id="intro-gate">
+      <button id="initialize-btn" type="button" aria-label="Initialize intro video with audio">
+        <span class="bracket bracket-tl" aria-hidden="true"></span>
+        <span class="bracket bracket-tr" aria-hidden="true"></span>
+        <span class="bracket bracket-bl" aria-hidden="true"></span>
+        <span class="bracket bracket-br" aria-hidden="true"></span>
+        <span class="gate-label">[ INITIALIZE ]</span>
+      </button>
+      <p id="intro-fallback-note" class="intro-fallback-note" aria-live="polite"></p>
+    </div>
+
+    <!-- Post-video Black Screen Letter-by-Letter Boot Sequence -->
+    <div id="boot-sequence" aria-hidden="true">
+      <span class="boot-word">
+        <span class="boot-char" style="--i: 0">B</span>
+        <span class="boot-char" style="--i: 1">O</span>
+        <span class="boot-char" style="--i: 2">O</span>
+        <span class="boot-char" style="--i: 3">T</span>
+        <span class="boot-char" style="--i: 4">I</span>
+        <span class="boot-char" style="--i: 5">N</span>
+        <span class="boot-char" style="--i: 6">G</span>
+      </span>
+    </div>
+
+    <!-- Bottom-right Skip Trigger (visible at gate & during playback) -->
+    <button id="skip-intro-btn" type="button" class="skip-intro-btn">
+      Skip Intro &rarr;
+    </button>
+  </div>
+
+  <!-- =========================================================
+       PHASE 2: SCROLL-DRIVEN ORIGINAL SIX AVENGERS BACKDROP
+       ========================================================= -->
+  <div id="avenger-backdrop" aria-hidden="true">
+    <div class="backdrop-vignette"></div>
+
+    <!-- 01 — IRON MAN: Concentric Arc Reactor -->
+    <div class="avenger-layer" data-layer="1" id="layer-ironman">
+      <div class="arc-glow"></div>
+      <svg class="avenger-svg arc-svg" viewBox="0 0 600 600" fill="none">
+        <defs>
+          <radialGradient id="arcCoreGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.88" />
+            <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="300" r="240" fill="url(#arcCoreGrad)" />
+        <!-- Outer counter-rotating ring -->
+        <g class="arc-ring-outer">
+          <circle cx="300" cy="300" r="245" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.55" stroke-dasharray="14 8 2 8" />
+          <circle cx="300" cy="300" r="222" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.78" stroke-dasharray="56 12" />
+          <circle cx="300" cy="300" r="204" stroke="#E2E8F0" stroke-width="1" stroke-opacity="0.48" />
+          <!-- 10 outer radial coil markers -->
+          <g stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.85">
+            <line x1="300" y1="78" x2="300" y2="112" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(36 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(72 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(108 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(144 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(180 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(216 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(252 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(288 300 300)" />
+            <line x1="300" y1="78" x2="300" y2="112" transform="rotate(324 300 300)" />
+          </g>
+        </g>
+
+        <!-- Inner counter-rotating ring -->
+        <g class="arc-ring-inner">
+          <circle cx="300" cy="300" r="168" stroke="#38BDF8" stroke-width="1.7" stroke-opacity="0.82" stroke-dasharray="32 10 6 10" />
+          <circle cx="300" cy="300" r="142" stroke="#CBD5E1" stroke-width="1.1" stroke-opacity="0.62" />
+          <g stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.78">
+            <rect x="292" y="136" width="16" height="24" rx="2" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(36 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(72 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(108 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(144 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(180 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(216 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(252 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(288 300 300)" />
+            <rect x="292" y="136" width="16" height="24" rx="2" transform="rotate(324 300 300)" />
+          </g>
+        </g>
+
+        <!-- Core Mark I/VI Geometry -->
+        <circle cx="300" cy="300" r="98" stroke="#38BDF8" stroke-width="1.7" stroke-opacity="0.88" />
+        <polygon points="300,224 366,338 234,338" stroke="#38BDF8" stroke-width="1.7" stroke-opacity="0.92" />
+        <polygon points="300,242 350,329 250,329" stroke="#E0F2FE" stroke-width="1.1" stroke-opacity="0.78" />
+        <circle cx="300" cy="300" r="24" stroke="#E0F2FE" stroke-width="1.7" stroke-opacity="0.95" />
+      </svg>
+    </div>
+
+    <!-- 02 — CAPTAIN AMERICA: Brushed-Steel Vibranium Shield -->
+    <div class="avenger-layer" data-layer="2" id="layer-cap">
+      <svg class="avenger-svg shield-svg" viewBox="0 0 600 600" fill="none">
+        <defs>
+          <linearGradient id="shieldSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.04" />
+            <stop offset="42%" stop-color="#F8FAFC" stop-opacity="0.28" />
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.48" />
+            <stop offset="58%" stop-color="#CBD5E1" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.04" />
+          </linearGradient>
+          <radialGradient id="shieldSteel" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.16" />
+            <stop offset="70%" stop-color="#475569" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="300" r="250" fill="url(#shieldSteel)" />
+        <!-- Concentric Vibranium Bands -->
+        <circle cx="300" cy="300" r="246" stroke="#E2E8F0" stroke-width="1.8" stroke-opacity="0.74" />
+        <circle cx="300" cy="300" r="228" stroke="#E11D48" stroke-width="1.6" stroke-opacity="0.65" />
+        <circle cx="300" cy="300" r="192" stroke="#F1F5F9" stroke-width="1.7" stroke-opacity="0.72" />
+        <circle cx="300" cy="300" r="154" stroke="#CBD5E1" stroke-width="1.5" stroke-opacity="0.68" />
+        <circle cx="300" cy="300" r="112" stroke="#60A5FA" stroke-width="1.8" stroke-opacity="0.75" />
+        <!-- Fine concentric brushed rings -->
+        <circle cx="300" cy="300" r="210" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.4" stroke-dasharray="4 6" />
+        <circle cx="300" cy="300" r="173" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.4" />
+        <circle cx="300" cy="300" r="133" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.4" />
+        <!-- Central Star Wireframe -->
+        <polygon
+          points="300,196 324.5,268.8 401,269.6 339.6,315.2 362.4,388.4 300,344 237.6,388.4 260.4,315.2 199,269.6 275.5,268.8"
+          stroke="#F8FAFC"
+          stroke-width="2"
+          stroke-opacity="0.92"
+          stroke-linejoin="round"
+        />
+        <!-- Inner faceted lines of star -->
+        <g stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.55">
+          <line x1="300" y1="300" x2="300" y2="196" />
+          <line x1="300" y1="300" x2="401" y2="269.6" />
+          <line x1="300" y1="300" x2="362.4" y2="388.4" />
+          <line x1="300" y1="300" x2="237.6" y2="388.4" />
+          <line x1="300" y1="300" x2="199" y2="269.6" />
+        </g>
+        <!-- Scroll-linked metallic sheen overlay -->
+        <circle class="shield-sheen-disc" cx="300" cy="300" r="245" fill="url(#shieldSheen)" />
+      </svg>
+    </div>
+
+    <!-- 03 — THOR: Mjölnir Silhouette + Branched Lightning Canvas -->
+    <div class="avenger-layer" data-layer="3" id="layer-thor">
+      <canvas id="thor-lightning-canvas"></canvas>
+      <div class="thor-storm-glow"></div>
+      <svg class="avenger-svg mjolnir-svg" viewBox="0 0 600 600" fill="none">
+        <defs>
+          <linearGradient id="uruMetal" x1="160" y1="120" x2="440" y2="320" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.48" />
+            <stop offset="50%" stop-color="#64748B" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45" />
+          </linearGradient>
+        </defs>
+        <!-- Subtle rune circle behind hammer -->
+        <circle cx="300" cy="240" r="190" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.38" stroke-dasharray="3 12" />
+        <circle cx="300" cy="240" r="164" stroke="#93C5FD" stroke-width="0.85" stroke-opacity="0.32" />
+
+        <!-- Mjölnir Head (beveled Uru silhouette) -->
+        <path
+          d="M178 148 L422 148 L452 178 L452 268 L422 298 L178 298 L148 268 L148 178 Z"
+          fill="url(#uruMetal)"
+          stroke="#BAE6FD"
+          stroke-width="1.9"
+          stroke-opacity="0.88"
+          stroke-linejoin="round"
+        />
+        <!-- Top & Side Bevel Planes -->
+        <path d="M178 148 L194 166 L406 166 L422 148" stroke="#E0F2FE" stroke-width="1.2" stroke-opacity="0.65" />
+        <path d="M178 298 L194 280 L406 280 L422 298" stroke="#93C5FD" stroke-width="1.2" stroke-opacity="0.6" />
+        <path d="M148 178 L174 190 L174 256 L148 268" stroke="#BAE6FD" stroke-width="1.2" stroke-opacity="0.6" />
+        <path d="M452 178 L426 190 L426 256 L452 268" stroke="#BAE6FD" stroke-width="1.2" stroke-opacity="0.6" />
+        <!-- Inner recessed faceplate & Norse knotwork trim -->
+        <rect x="194" y="166" width="212" height="114" rx="4" stroke="#93C5FD" stroke-width="1.2" stroke-opacity="0.65" />
+        <rect x="206" y="178" width="188" height="90" rx="2" stroke="#BAE6FD" stroke-width="0.9" stroke-opacity="0.48" stroke-dasharray="10 4" />
+        <!-- Central Triquetra / Geometric Emblem on Hammer -->
+        <polygon points="300,192 332,248 268,248" stroke="#E0F2FE" stroke-width="1.2" stroke-opacity="0.7" />
+        <polygon points="300,254 332,198 268,198" stroke="#93C5FD" stroke-width="1" stroke-opacity="0.58" />
+
+        <!-- Top Cap & Collar -->
+        <rect x="282" y="128" width="36" height="20" rx="3" stroke="#BAE6FD" stroke-width="1.5" stroke-opacity="0.8" />
+        <rect x="278" y="298" width="44" height="16" rx="2" stroke="#BAE6FD" stroke-width="1.5" stroke-opacity="0.8" />
+
+        <!-- Leather-Wrapped Grip -->
+        <rect x="286" y="314" width="28" height="148" rx="4" stroke="#CBD5E1" stroke-width="1.6" stroke-opacity="0.75" />
+        <g stroke="#BAE6FD" stroke-width="1.1" stroke-opacity="0.62">
+          <line x1="286" y1="334" x2="314" y2="344" />
+          <line x1="286" y1="354" x2="314" y2="364" />
+          <line x1="286" y1="374" x2="314" y2="384" />
+          <line x1="286" y1="394" x2="314" y2="404" />
+          <line x1="286" y1="414" x2="314" y2="424" />
+          <line x1="286" y1="434" x2="314" y2="444" />
+        </g>
+
+        <!-- Pommel & Wrist Strap Loop -->
+        <path d="M278 462 L322 462 L314 486 L286 486 Z" stroke="#BAE6FD" stroke-width="1.6" stroke-opacity="0.8" />
+        <path d="M294 486 C284 516, 290 540, 300 544 C310 540, 316 516, 306 486" stroke="#93C5FD" stroke-width="1.4" stroke-opacity="0.68" />
+      </svg>
+    </div>
+
+    <!-- 04 — HULK: Gamma Shockwave Rings & Geometric Fractures -->
+    <div class="avenger-layer" data-layer="4" id="layer-hulk">
+      <div class="gamma-glow"></div>
+      <svg class="avenger-svg gamma-svg" viewBox="0 0 600 600" fill="none">
+        <defs>
+          <radialGradient id="gammaCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#22C55E" stop-opacity="0.58" />
+            <stop offset="55%" stop-color="#22C55E" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#22C55E" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="300" r="240" fill="url(#gammaCore)" />
+        <!-- Expanding concentric shockwaves -->
+        <g class="gamma-rings">
+          <circle cx="300" cy="300" r="76" stroke="#4ADE80" stroke-width="1.9" stroke-opacity="0.86" />
+          <circle cx="300" cy="300" r="126" stroke="#22C55E" stroke-width="1.6" stroke-opacity="0.74" stroke-dasharray="18 10" />
+          <circle cx="300" cy="300" r="178" stroke="#4ADE80" stroke-width="1.4" stroke-opacity="0.62" />
+          <circle cx="300" cy="300" r="230" stroke="#22C55E" stroke-width="1.2" stroke-opacity="0.5" stroke-dasharray="6 14" />
+          <circle cx="300" cy="300" r="275" stroke="#22C55E" stroke-width="1" stroke-opacity="0.38" />
+        </g>
+        <!-- Geometric fracture lines -->
+        <g class="gamma-fractures" stroke="#4ADE80" stroke-width="1.5" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="300,300 326,238 308,184 344,116 338,60" />
+          <polyline points="300,300 374,274 424,294 494,252 548,262" />
+          <polyline points="300,300 354,358 338,418 392,478 380,540" />
+          <polyline points="300,300 242,352 252,416 196,472 204,536" />
+          <polyline points="300,300 222,292 174,248 108,266 56,228" />
+          <polyline points="300,300 258,236 276,174 230,118 242,66" />
+          <polyline points="326,238 382,216 436,162" stroke-opacity="0.35" />
+          <polyline points="242,352 178,376 116,356" stroke-opacity="0.35" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- 05 — BLACK WIDOW: Crimson Hourglass & Stealth Targeting Reticles -->
+    <div class="avenger-layer" data-layer="5" id="layer-widow">
+      <div class="widow-glow"></div>
+      <svg class="avenger-svg widow-svg" viewBox="0 0 600 600" fill="none">
+        <!-- Stealth Targeting Reticle Rings -->
+        <g class="widow-reticle">
+          <circle cx="300" cy="300" r="236" stroke="#E11D48" stroke-width="1.3" stroke-opacity="0.54" stroke-dasharray="48 18 6 18" />
+          <circle cx="300" cy="300" r="196" stroke="#FCA5A5" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="4 10" />
+          <!-- Precision crosshair hairlines -->
+          <line x1="40" y1="300" x2="170" y2="300" stroke="#E11D48" stroke-width="1.1" stroke-opacity="0.58" />
+          <line x1="430" y1="300" x2="560" y2="300" stroke="#E11D48" stroke-width="1.1" stroke-opacity="0.58" />
+          <line x1="300" y1="40" x2="300" y2="128" stroke="#E11D48" stroke-width="1.1" stroke-opacity="0.58" />
+          <line x1="300" y1="472" x2="300" y2="560" stroke="#E11D48" stroke-width="1.1" stroke-opacity="0.58" />
+        </g>
+        <!-- Minimal Corner Target Brackets -->
+        <g stroke="#E11D48" stroke-width="1.6" stroke-opacity="0.72">
+          <path d="M132 162 L132 132 L162 132" />
+          <path d="M468 162 L468 132 L438 132" />
+          <path d="M132 438 L132 468 L162 468" />
+          <path d="M468 438 L468 468 L438 468" />
+        </g>
+        <!-- Iconic Crimson Hourglass Emblem -->
+        <path
+          d="M222 162 L378 162 L322 296 L322 304 L378 438 L222 438 L278 304 L278 296 Z"
+          fill="#C8102E"
+          fill-opacity="0.26"
+          stroke="#EF4444"
+          stroke-width="2.2"
+          stroke-opacity="0.94"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M242 178 L358 178 L310 295 L310 305 L358 422 L242 422 L290 305 L290 295 Z"
+          stroke="#FECACA"
+          stroke-width="1"
+          stroke-opacity="0.68"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+
+    <!-- 06 — HAWKEYE: Recurve Bow & Arrow Trajectory toward Target Reticle -->
+    <div class="avenger-layer" data-layer="6" id="layer-hawkeye">
+      <svg class="avenger-svg hawkeye-svg" viewBox="0 0 800 520" fill="none">
+        <!-- Precision Sight Trajectory Line -->
+        <line x1="150" y1="360" x2="625" y2="165" stroke="#C084FC" stroke-width="1.3" stroke-opacity="0.55" stroke-dasharray="6 8" />
+        <!-- Distance / Windage Telemetry Ticks along Trajectory -->
+        <g stroke="#D8B4FE" stroke-width="1.1" stroke-opacity="0.55">
+          <line x1="270" y1="305" x2="276" y2="319" />
+          <line x1="365" y1="266" x2="371" y2="280" />
+          <line x1="460" y1="227" x2="466" y2="241" />
+        </g>
+
+        <!-- Recurve Bow Silhouette (Left / Lower-Left) -->
+        <g stroke="#C084FC" stroke-opacity="0.88" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Bow limbs & riser -->
+          <path
+            d="M118 228 C162 246, 178 272, 184 308 C188 334, 198 358, 224 388 C248 416, 240 442, 224 468"
+            stroke-width="2.6"
+          />
+          <path
+            d="M126 234 C156 250, 170 274, 176 308 C180 334, 190 356, 214 384"
+            stroke="#F3E8FF"
+            stroke-width="1"
+            stroke-opacity="0.65"
+          />
+          <!-- Bowstring -->
+          <line x1="118" y1="228" x2="148" y2="360" stroke="#F3E8FF" stroke-width="1.2" stroke-opacity="0.72" />
+          <line x1="148" y1="360" x2="224" y2="468" stroke="#F3E8FF" stroke-width="1.2" stroke-opacity="0.72" />
+        </g>
+
+        <!-- Target Reticle (Right / Upper-Right) -->
+        <g class="hawkeye-target">
+          <circle cx="625" cy="165" r="88" stroke="#C084FC" stroke-width="1.5" stroke-opacity="0.68" />
+          <circle cx="625" cy="165" r="58" stroke="#D8B4FE" stroke-width="1.3" stroke-opacity="0.76" stroke-dasharray="14 8" />
+          <circle cx="625" cy="165" r="28" stroke="#F3E8FF" stroke-width="1.5" stroke-opacity="0.86" />
+          <circle cx="625" cy="165" r="6" fill="#D8B4FE" fill-opacity="0.9" />
+          <line x1="518" y1="165" x2="585" y2="165" stroke="#D8B4FE" stroke-width="1.1" stroke-opacity="0.65" />
+          <line x1="665" y1="165" x2="732" y2="165" stroke="#D8B4FE" stroke-width="1.1" stroke-opacity="0.65" />
+          <line x1="625" y1="58" x2="625" y2="125" stroke="#D8B4FE" stroke-width="1.1" stroke-opacity="0.65" />
+          <line x1="625" y1="205" x2="625" y2="272" stroke="#D8B4FE" stroke-width="1.1" stroke-opacity="0.65" />
+        </g>
+
+        <!-- Precision Arrow Vector (scroll-aligned along trajectory) -->
+        <g class="hawkeye-arrow">
+          <line x1="200" y1="340" x2="410" y2="253" stroke="#E9D5FF" stroke-width="2" stroke-opacity="0.9" />
+          <!-- Broadhead tip -->
+          <polygon points="424,247 398,248 408,266" fill="#E9D5FF" fill-opacity="0.88" />
+          <!-- Fletching -->
+          <path d="M214 334 L196 328 L206 338" stroke="#A855F7" stroke-width="1.4" stroke-opacity="0.8" />
+          <path d="M216 336 L208 352 L206 338" stroke="#A855F7" stroke-width="1.4" stroke-opacity="0.8" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Subtle Corner Telemetry Readout -->
+  <div id="beacon-telemetry" aria-live="polite">
+    <span class="beacon-dot" aria-hidden="true"></span>
+    <span id="beacon-text">ACTIVE BEACON // 01 &middot; IRON MAN</span>
+  </div>
+
+  <!-- =========================================================
+       PHASE 3: MINIMAL TOP NAVBAR
+       ========================================================= -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#hero" class="brand-mark">PRADIPTA</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#study">Study</a></li>
+        <li><a href="#beyond">Beyond</a></li>
+        <li><a href="#socials">Socials</a></li>
+      </ul>
+
+      <button id="replay-intro-btn" type="button" class="replay-btn">
+        Replay Intro
+      </button>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN EDITORIAL CONTENT
+       ========================================================= -->
+  <main id="main-content">
+    <!-- SECTION 1 — HERO (01: IRON MAN BACKDROP) -->
+    <section id="hero" class="section hero-section" data-avenger="1" data-label="01 · IRON MAN">
+      <div class="container">
+        <div class="hero-card glass-card">
+          <p class="eyebrow-tag">PUNE, INDIA // B.TECH CSE</p>
+          <h1 class="hero-title">Pradipta Biswas</h1>
+          <p class="hero-bio">
+            Computer Science &amp; Engineering undergrad at Pimpri Chinchwad University.
+            A lazy-but-trying builder figuring out code, systems, and life.
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="editorial-link">Read More &darr;</a>
+            <a href="#socials" class="editorial-link editorial-link-muted">Connect &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — ABOUT ME (02: CAPTAIN AMERICA BACKDROP) -->
+    <section id="about" class="section" data-avenger="2" data-label="02 · CAPTAIN AMERICA">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">02</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="grid-two">
+          <article class="glass-card card-pad">
+            <p class="card-kicker">THE PHILOSOPHY</p>
+            <h3 class="card-heading">Lazy-but-trying, by design.</h3>
+            <p class="card-body">
+              I don&rsquo;t chase busywork for the sake of looking busy. I&rsquo;d much rather pause,
+              understand why a system behaves the way it does, and build the cleanest path
+              from A to B.
+            </p>
+            <p class="card-body">
+              It&rsquo;s less about perfection on the first attempt and more about keeping the
+              momentum alive&mdash;showing up, breaking things gently, and learning as I go.
+            </p>
+          </article>
+
+          <article class="glass-card card-pad">
+            <p class="card-kicker">CURRENTLY</p>
+            <h3 class="card-heading">Figuring out the fundamentals.</h3>
+            <p class="card-body">
+              Based in Pune while pursuing my B.Tech in Computer Science &amp; Engineering.
+              Most days are a mix of lectures, messy scratchpads, late-night curiosity, and
+              figuring out how software and ideas actually hold together in the real world.
+            </p>
+            <p class="card-note">
+              // Open slot: personal bio notes &amp; current obsessions can be updated anytime.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — WHAT I STUDY (03: THOR + MJÖLNIR & THUNDER BACKDROP) -->
+    <section id="study" class="section" data-avenger="3" data-label="03 · THOR">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">03</span>
+          <h2 class="section-title">What I Study</h2>
+          <p class="section-subtitle">
+            B.Tech Computer Science &amp; Engineering &middot; Pimpri Chinchwad University, Pune
+          </p>
+        </div>
+
+        <div class="grid-three">
+          <article class="glass-card card-pad">
+            <p class="card-kicker">01 // CODE &amp; SYSTEMS</p>
+            <h3 class="card-heading">How things run underneath</h3>
+            <p class="card-body">
+              Exploring core programming, operating systems, and clean software structure&mdash;moving
+              past syntax to understand what happens under the hood when code actually executes.
+            </p>
+          </article>
+
+          <article class="glass-card card-pad">
+            <p class="card-kicker">02 // ALGORITHMS &amp; DATA</p>
+            <h3 class="card-heading">Patterns over memorization</h3>
+            <p class="card-body">
+              Working through data structures, problem-solving logic, and how data flows
+              from raw input to structured insight without overcomplicating the pipeline.
+            </p>
+          </article>
+
+          <article class="glass-card card-pad">
+            <p class="card-kicker">03 // LATE-NIGHT DEBUGGING</p>
+            <h3 class="card-heading">Coffee, thunder &amp; one more print</h3>
+            <p class="card-body">
+              The honest part of CSE: staring at an unexpected edge case past midnight,
+              running on strong coffee, and refusing to close the laptop until it clicks.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — BEYOND THE SCREEN (04: HULK + 05: BLACK WIDOW BACKDROPS) -->
+    <section id="beyond" class="section section-beyond">
+      <div class="container">
+        <!-- Sub-zone 04: HULK (Late-Night Coding & Mindset) -->
+        <div class="sub-zone" data-avenger="4" data-label="04 · HULK">
+          <div class="section-header">
+            <span class="section-index">04</span>
+            <h2 class="section-title">Late-Night Coding &amp; Mindset</h2>
+          </div>
+
+          <div class="glass-card card-pad mindset-card">
+            <div class="mindset-grid">
+              <div>
+                <p class="card-kicker">AFTER HOURS</p>
+                <h3 class="card-heading">Quiet room, dark editor, zero rush.</h3>
+                <p class="card-body">
+                  My best thinking rarely happens on a strict 9-to-5 clock. Late nights are when
+                  the noise drops out and half-formed ideas finally turn into something tangible.
+                  When I hit a wall, I take a breather, step back, and smash through the blocker
+                  one small commit at a time.
+                </p>
+              </div>
+              <div class="mindset-meta">
+                <div class="meta-row">
+                  <span class="meta-key">MODE</span>
+                  <span class="meta-val">Low-key focus / slow burn</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">FUEL</span>
+                  <span class="meta-val">Black coffee &amp; playlists</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">RULE</span>
+                  <span class="meta-val">Keep it simple, keep it honest</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-zone 05: BLACK WIDOW (Interests & Beyond Code) -->
+        <div class="sub-zone sub-zone-spaced" data-avenger="5" data-label="05 · BLACK WIDOW">
+          <div class="section-header">
+            <span class="section-index">05</span>
+            <h2 class="section-title">Beyond the Screen</h2>
+            <p class="section-subtitle">
+              Modular personal slots&mdash;space for the non-code side of life.
+            </p>
+          </div>
+
+          <div class="grid-three">
+            <article class="glass-card card-pad">
+              <p class="card-kicker">SOUND &amp; RHYTHM</p>
+              <h3 class="card-heading">Music &amp; Guitar</h3>
+              <p class="card-body">
+                Unwinding away from the terminal with music, chords, and late-evening listening
+                sessions. A clean reset whenever code starts blurring together.
+              </p>
+              <p class="card-note">// Slot ready for favorite tracks or tabs</p>
+            </article>
+
+            <article class="glass-card card-pad">
+              <p class="card-kicker">CINEMA &amp; LORE</p>
+              <h3 class="card-heading">Marvel Favorites</h3>
+              <p class="card-body">
+                From the original Avengers era to the atmospheric details of soundtracks and
+                title sequences&mdash;the inspiration behind the backdrop running right behind these cards.
+              </p>
+              <p class="card-note">// Slot ready for top films &amp; scenes</p>
+            </article>
+
+            <article class="glass-card card-pad card-slot-open">
+              <p class="card-kicker">OPEN SLOT</p>
+              <h3 class="card-heading">Personal Notes</h3>
+              <p class="card-body">
+                Reserved space for hobbies, random weekend rabbit holes, books, or anything else
+                worth keeping on the record later.
+              </p>
+              <p class="card-note">// Drop personal updates here anytime</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — CONNECT & SOCIALS (06: HAWKEYE BACKDROP) -->
+    <section id="socials" class="section section-socials" data-avenger="6" data-label="06 · HAWKEYE">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">06</span>
+          <h2 class="section-title">Connect &amp; Socials</h2>
+          <p class="section-subtitle">
+            Direct lines. No clutter, no contact forms.
+          </p>
+        </div>
+
+        <div class="socials-grid">
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/pradipta-biswas-34b848255"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card"
+          >
+            <div class="social-card-top">
+              <span class="social-tag">NETWORK</span>
+              <span class="social-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+            <h3 class="social-name">LinkedIn</h3>
+            <p class="social-handle">/in/pradipta-biswas-34b848255</p>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/pradipta27b"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card"
+          >
+            <div class="social-card-top">
+              <span class="social-tag">REPOSITORIES</span>
+              <span class="social-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+            <h3 class="social-name">GitHub</h3>
+            <p class="social-handle">@pradipta27b</p>
+          </a>
+
+          <!-- Email (One-Click Copy + Toast) -->
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="glass-card social-card social-card-btn"
+            data-email="pradipta27b@gmail.com"
+            aria-label="Copy email address pradipta27b@gmail.com"
+          >
+            <div class="social-card-top">
+              <span class="social-tag">DIRECT MAIL</span>
+              <span class="social-arrow">COPY</span>
+            </div>
+            <h3 class="social-name">Email</h3>
+            <p class="social-handle">pradipta27b@gmail.com</p>
+          </button>
+
+          <!-- =====================================================
+               PLACEHOLDER SOCIAL CARDS (Uncomment & add handles anytime)
+               ===================================================== -->
+
+          <!-- PLACEHOLDER: INSTAGRAM
+          <a
+            href="https://instagram.com/YOUR_HANDLE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card"
+          >
+            <div class="social-card-top">
+              <span class="social-tag">VISUALS</span>
+              <span class="social-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+            <h3 class="social-name">Instagram</h3>
+            <p class="social-handle">@YOUR_HANDLE</p>
+          </a>
+          -->
+
+          <!-- PLACEHOLDER: X (TWITTER)
+          <a
+            href="https://x.com/YOUR_HANDLE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card"
+          >
+            <div class="social-card-top">
+              <span class="social-tag">THOUGHTS</span>
+              <span class="social-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+            <h3 class="social-name">X</h3>
+            <p class="social-handle">@YOUR_HANDLE</p>
+          </a>
+          -->
+
+          <!-- PLACEHOLDER: SPOTIFY
+          <a
+            href="https://open.spotify.com/user/YOUR_ID"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card"
+          >
+            <div class="social-card-top">
+              <span class="social-tag">PLAYLISTS</span>
+              <span class="social-arrow" aria-hidden="true">&nearr;</span>
+            </div>
+            <h3 class="social-name">Spotify</h3>
+            <p class="social-handle">YOUR_SPOTIFY_NAME</p>
+          </a>
+          -->
+
+          <!-- PLACEHOLDER: DISCORD
+          <button
+            type="button"
+            class="glass-card social-card social-card-btn"
+            data-copy-handle="YOUR_DISCORD_TAG"
+          >
+            <div class="social-card-top">
+              <span class="social-tag">HANGOUT</span>
+              <span class="social-arrow">COPY</span>
+            </div>
+            <h3 class="social-name">Discord</h3>
+            <p class="social-handle">YOUR_DISCORD_TAG</p>
+          </button>
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PRADIPTA BISWAS // PUNE</span>
+      <span>BUILT FOR PERSONAL IDENTITY</span>
+    </div>
+  </footer>
+
+  <!-- Toast notification for one-click email copy / status -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
